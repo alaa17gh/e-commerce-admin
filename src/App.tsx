@@ -1,8 +1,24 @@
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
+import LoginPage from './pages/LoginPage'
+import ProductsPage from './pages/ProductsPage'
+import SettingsPage from './pages/SettingsPage'
+
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-    </div>
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+        </Route>
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }
 
